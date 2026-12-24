@@ -261,6 +261,12 @@ static void RR_proc_tick(struct run_queue *rq, struct proc_struct *proc)
  * 当 sched_init() 将当前调度类设置为 default_sched_class 后，
  * 通用调度框架就可以通过统一接口调用 RR 调度算法。
  */
+*在 Lab6 中，系统启动后首先由 OpenSBI 完成底层硬件初始化，随后通过 `entry.S` 设置内核栈并进入 `kern_init()` 函数。
+*在依次完成物理内存管理、中断处理机制和虚拟内存管理的初始化后，内核调用 `sched_init()` 初始化调度器。
+*该函数首先初始化定时器链表，选择当前使用的调度算法，设置全局运行队列及最大时间片。
+*以 RR 调度算法为例，在 `default_sched.c` 中定义了 `default_sched_class` 结构体，将调度类的五个函数指针分别绑定到 `RR_init`、`RR_enqueue`、`RR_dequeue`、`RR_pick_next` 和 `RR_proc_tick`。
+*随后，在 `sched_init()` 中通过 `sched_class = &default_sched_class` 建立通用调度框架与 RR 调度算法之间的关联，并调用 `sched_class->init(rq)`，实际执行 `RR_init()`，完成运行队列的初始化。
+*之后，内核调用 `proc_init()` 创建初始进程，开启时钟中断并进入 `cpu_idle()`。通过这种函数指针绑定机制，调度框架能够使用统一接口调用具体的调度算法，实现调度机制与调度策略的分离，方便后续切换和扩展其他调度算法。
 struct sched_class default_sched_class = {
     "RR_scheduler",  // 调度算法名称，用于标识当前使用的调度器
     RR_init,         // 初始化运行队列
