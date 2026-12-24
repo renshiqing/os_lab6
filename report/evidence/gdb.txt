@@ -1,0 +1,21 @@
+The target architecture is set to "riscv:rv64".
+0x0000000000001000 in ?? ()
+Hardware assisted breakpoint 1 at 0xffffffffc020561c: file kern/schedule/default_sched_stride.c, line 62.
+
+Temporary breakpoint 1, stride_proc_tick (rq=0xffffffffc02c6928 <__rq>, proc=0xffffffffc04c7f70) at kern/schedule/default_sched_stride.c:62
+62	    if (proc->time_slice > 0) --proc->time_slice;
+$1 = 7
+$2 = 1
+$3 = 0
+Hardware assisted breakpoint 2 at 0xffffffffc0200d3c: file kern/trap/trap.c, line 173.
+
+Temporary breakpoint 2, 0xffffffffc0200d3c in trap (tf=<optimized out>) at kern/trap/trap.c:173
+173	        current->tf = otf;
+$4 = 0
+$5 = 1
+Hardware assisted breakpoint 3 at 0xffffffffc02055e8: file kern/schedule/default_sched_stride.c, line 52.
+
+Temporary breakpoint 3, stride_pick_next (rq=0xffffffffc02c6928 <__rq>) at kern/schedule/default_sched_stride.c:52
+52	    if (!rq->lab6_run_pool) return NULL;
+$6 = 5
+[Inferior 1 (process 1) detached]
